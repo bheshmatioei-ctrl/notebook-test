@@ -1,0 +1,53 @@
+# Babak Notebook — publish. Upload one file update-rNNN.zip: it is checked, unpacked and published.
+# If a file is missing or damaged, nothing is published and the site keeps the version it had.
+name: Publish
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Unpack and check the update
+        run: |
+          set -e
+          z=$(ls -1 update-r*.zip 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$z" ]; then echo "no update file, publishing what is there"; exit 0; fi
+          rm -rf /tmp/u && mkdir /tmp/u && unzip -q -o "$z" -d /tmp/u
+          if [ ! -f /tmp/u/release.json ]; then echo "$z is not a release (no release.json)"; exit 1; fi
+          python3 - <<'PY'
+          import json, hashlib, os, sys
+          r = json.load(open("/tmp/u/release.json"))
+          bad = [f for f, h in r["files"].items() if not os.path.isfile("/tmp/u/" + f) or hashlib.sha256(open("/tmp/u/" + f, "rb").read()).hexdigest() != h]
+          if bad: sys.exit("UPDATE INCOMPLETE, nothing published. Missing or damaged: " + ", ".join(bad))
+          print("release", r["release"], "complete:", len(r["files"]), "files")
+          PY
+          cp -f /tmp/u/* .
+          rm -f update-r*.zip
+          git config user.name "babo7-publish"
+          git config user.email "babo7-publish@users.noreply.github.com"
+          git add -A
+          git commit -q -m "publish $(python3 -c 'import json;print(json.load(open("release.json"))["release"])')"
+          git push
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
