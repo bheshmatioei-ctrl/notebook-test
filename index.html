@@ -16181,7 +16181,7 @@ function tbHelpPop(anchor) {
   const ctx = !n ? "Lib" : n.mm ? "Mm" : n.cv && n.cv.survey ? "Sv" : n.cv ? "Cv" : "Page";
   const li = (k) => T(k).split("|").map((x) => `<li>${esc(x)}</li>`).join("");
   const el = popover(anchor, `<div class="tbpop tbhelp-pop"><h4>${esc(T("tbHelpT" + ctx))}</h4><ul>${li("tbHelp" + ctx)}</ul>
-    <details><summary>${esc(T("tbHelpBarT"))}</summary><ul>${li("tbHelpBar")}</ul></details>
+    <details><summary>${esc(T("tbHelpBarT"))}</summary><ul>${li("tbHelpBar")}</ul></details>${window.__babo7 ? `<details open><summary>🐞 ${esc(T("tbHelpBugT"))}</summary><ul>${li("tbHelpBug")}</ul></details>` : ""}
     <div class="tbpbtns"><button type="button" class="btn" data-tb="custom">⚙ ${esc(T("tbCustom"))}</button></div></div>`, "tbhelppop");
   if (el) el.addEventListener("click", (e) => { if (e.target.closest("button")) setTimeout(closePop, 0); });
 }
@@ -21149,13 +21149,19 @@ bdCardHtml = function (c) {
   return h.replace(/(<button type="button" class="bdopt wzo" data-wzm="(\d+)"><b>[^<]*<\/b>)(<small>[^<]*<\/small>)?/g, (m, a, j) => { const o = c.wzopts[+j], cx = o && o.ctx ? String(o.ctx) : ""; return a + (cx ? `<small>${esc(cx)}</small>` : ""); });
 };
 /* ---- r138: release check — the device notices a newer release on the site, whatever its caches hold ---- */
-const NB_RELEASE = "r141";
+const NB_RELEASE = "r142";
 Object.assign(I18N.fa, { nbNew: "نسخهٔ تازه {r} آماده است", nbSiteTest: "سایت آزمایشی" });
 Object.assign(I18N.de, { nbNew: "Neue Version {r} ist bereit", nbSiteTest: "Testseite" });
 Object.assign(I18N.en, { nbNew: "New version {r} is ready", nbSiteTest: "test site" });
 Object.assign(I18N.ar, { nbNew: "الإصدار الجديد {r} جاهز", nbSiteTest: "موقع التجربة" });
 Object.assign(I18N.tr, { nbNew: "Yeni sürüm {r} hazır", nbSiteTest: "test sitesi" });
 Object.assign(I18N.uk, { nbNew: "Нова версія {r} готова", nbSiteTest: "тестовий сайт" });
+Object.assign(I18N.fa, {"tbHelpBugT": "گزارش اشکال", "tbHelpBug": "هر جا اپ درست کار نکرد، دکمهٔ گرد 🐞 گوشهٔ پایین را بزنید.|از همان لحظه یک اسکرین‌شات گرفته می‌شود و پیش از ارسال آن را می‌بینید.|در اسکرین‌شات نباید اطلاعات شخصی باشد: روی قسمت‌های خصوصی با انگشت بکشید تا سیاه شوند.|در یک جمله بنویسید چه چیزی درست کار نکرد (به هر زبانی).|«ارسال» را بزنید. شمارهٔ نسخه، زبان و بخش اپ خودکار کنار گزارش می‌رود؛ متن یادداشت‌های شما فرستاده نمی‌شود.|اگر ارسال مستقیم نشد، «فرستادن با ایمیل» را بزنید."});
+Object.assign(I18N.de, {"tbHelpBugT": "Problem melden", "tbHelpBug": "Wenn etwas nicht funktioniert, tippen Sie auf den runden 🐞-Knopf unten in der Ecke.|Es wird sofort ein Screenshot dieses Moments gemacht; Sie sehen ihn vor dem Senden.|Der Screenshot darf keine persönlichen Daten zeigen: Malen Sie mit dem Finger über private Stellen, sie werden schwarz.|Schreiben Sie in einem Satz, was nicht funktioniert hat (in jeder Sprache).|Tippen Sie auf „Senden“. App-Version, Sprache und Bereich werden automatisch mitgeschickt; der Text Ihrer Notizen nicht.|Klappt das direkte Senden nicht, tippen Sie auf „Per E-Mail teilen“."});
+Object.assign(I18N.en, {"tbHelpBugT": "Report a problem", "tbHelpBug": "Whenever something does not work, tap the round 🐞 button in the bottom corner.|A screenshot of that moment is taken; you see it before sending.|The screenshot must not show personal data: draw over private parts with your finger and they turn black.|Write in one sentence what went wrong (any language).|Tap “Send”. App version, language and section are added automatically; the text of your notes is not sent.|If sending directly does not work, tap “Share by e-mail”."});
+Object.assign(I18N.ar, {"tbHelpBugT": "الإبلاغ عن مشكلة", "tbHelpBug": "إذا لم يعمل شيء، اضغط زر 🐞 الدائري في الزاوية السفلية.|تُلتقط صورة للشاشة في تلك اللحظة وتراها قبل الإرسال.|يجب ألا تُظهر الصورة بيانات شخصية: ارسم بإصبعك فوق الأجزاء الخاصة فتصبح سوداء.|اكتب في جملة واحدة ما الذي لم يعمل (بأي لغة).|اضغط «إرسال». يُضاف إصدار التطبيق واللغة والقسم تلقائياً؛ ولا يُرسل نص ملاحظاتك.|إذا لم ينجح الإرسال المباشر، اضغط «مشاركة بالبريد»."});
+Object.assign(I18N.tr, {"tbHelpBugT": "Sorun bildir", "tbHelpBug": "Bir şey çalışmadığında köşedeki yuvarlak 🐞 düğmesine dokunun.|O anın ekran görüntüsü alınır; göndermeden önce görürsünüz.|Ekran görüntüsü kişisel veri göstermemeli: özel kısımların üzerine parmağınızla çizin, siyah olurlar.|Neyin çalışmadığını tek cümleyle yazın (herhangi bir dilde).|„Gönder“e dokunun. Uygulama sürümü, dil ve bölüm otomatik eklenir; notlarınızın metni gönderilmez.|Doğrudan gönderilemezse „E-posta ile paylaş“a dokunun."});
+Object.assign(I18N.uk, {"tbHelpBugT": "Повідомити про проблему", "tbHelpBug": "Якщо щось не працює, натисніть круглу кнопку 🐞 у нижньому куті.|Робиться знімок екрана цієї миті; ви бачите його перед надсиланням.|Знімок не повинен містити особистих даних: проведіть пальцем по приватних частинах, і вони стануть чорними.|Одним реченням напишіть, що не спрацювало (будь-якою мовою).|Натисніть «Надіслати». Версія застосунку, мова й розділ додаються автоматично; текст ваших нотаток не надсилається.|Якщо напряму надіслати не вдалося, натисніть «Поділитися поштою»."});
 const nbRelNum = (x) => parseInt(String(x || "").replace(/\D/g, ""), 10) || 0;
 async function nbHardUpdate() { // the app's own caches only; notes, pictures and settings stay
   try { for (const g of await navigator.serviceWorker.getRegistrations()) await g.unregister(); } catch {}
@@ -21525,7 +21531,7 @@ const toRgb=(v)=>v.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ (
 function fixColors(doc){const w=doc.defaultView;for(const el of doc.querySelectorAll("*")){let cs;try{cs=w.getComputedStyle(el)}catch{continue}for(const p of P_COL){const v=cs.getPropertyValue(p);if(v&&/color\(|okl(ch|ab)\(|color-mix\(/.test(v))el.style.setProperty(p,toRgb(v),"important")}}}
 function bugBtn(){
   if(document.getElementById("nbBug"))return;const t=TX[lang],b=document.createElement("button");b.id="nbBug";b.type="button";b.textContent="🐞";b.title=t.bug;b.setAttribute("aria-label",t.bug);
-  b.style.cssText="position:fixed;z-index:1999990;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.85);font-size:19px;line-height:1;cursor:pointer;opacity:.55;box-shadow:0 1px 4px rgba(0,0,0,.15)";
+  b.style.cssText="position:fixed;z-index:1999990;bottom:calc(76px + env(safe-area-inset-bottom));left:8px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.85);font-size:19px;line-height:1;cursor:pointer;opacity:.55;box-shadow:0 1px 4px rgba(0,0,0,.15)";
   b.addEventListener("pointerdown",(e)=>e.stopPropagation());b.addEventListener("click",(e)=>{e.stopPropagation();bugReport()});document.body.append(b);
 }
 async function bugReport(){
