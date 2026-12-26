@@ -2,6 +2,63 @@
 <meta charset="utf-8">
 <script>try{var nbl=localStorage.getItem("babak-lang"),nbv={"ar": "478aa84fb6", "tr": "45015e7932", "uk": "0ea326b066"};if(nbv[nbl])document.write('<script src="lang-'+nbl+'.js?v='+nbv[nbl]+'"><\/script>')}catch(e){}</script>
 <script src="bd-fa.js?v=480b2e3a76"></script>
+<style>
+#nbw{display:none}
+html.nbw-on,html.nbw-on body{overflow:hidden}
+html.nbw-on #nbw{display:block;position:fixed;inset:0;z-index:2147483000;overflow:auto;-webkit-overflow-scrolling:touch;background:#f7f3ec;color:#2b2622;font-family:Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif}
+#nbw .w{max-width:980px;margin:0 auto;padding:22px 20px 60px}
+#nbw .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#nbw .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+#nbw .logo img{width:40px;height:40px;border-radius:10px}
+#nbw select{font:inherit;font-size:15px;padding:7px 10px;border-radius:10px;border:1px solid #d8cfc2;background:#fff;color:inherit}
+#nbw h1{font-size:34px;line-height:1.3;margin:34px 0 10px}
+#nbw .tag{font-size:19px;line-height:1.7;color:#5d544b;max-width:720px;margin:0}
+#nbw .cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
+#nbw .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:200px;padding:14px 22px;border-radius:14px;font-size:19px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+#nbw .btn small{font-size:13px;font-weight:400;opacity:.85;margin-top:3px}
+#nbw .buy{background:#c8643b;color:#fff}
+#nbw .ent{background:#fff;color:#2b2622;border:1.5px solid #d8cfc2}
+#nbw .note{font-size:14px;color:#7a7066;margin:6px 0 0}
+#nbw .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:36px 0}
+#nbw .card{background:#fff;border:1px solid #e6ddd0;border-radius:16px;overflow:hidden}
+#nbw .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#eee6da}
+#nbw .card div{padding:14px 16px}
+#nbw .card b{display:block;font-size:18px;margin-bottom:4px}
+#nbw .card span{font-size:15px;color:#6a6158;line-height:1.6}
+#nbw .box{background:#fff;border:1px solid #e6ddd0;border-radius:16px;padding:18px 20px;margin-top:18px;font-size:16px;line-height:1.9}
+#nbw .box h2{font-size:20px;margin:0 0 8px}
+#nbw .box p{margin:4px 0}
+#nbw .priv{background:#eef5ec;border-color:#cfe3ca}
+@media (max-width:640px){#nbw h1{font-size:27px}#nbw .grid{grid-template-columns:1fr}#nbw .btn{flex:1;min-width:0}}
+</style><template id="nbw-t"><div id="nbw"><div class="w">
+<div class="top"><div class="logo"><img src="icon-192.png" alt=""><span data-k="name"></span></div><select id="nbw-l" aria-label="Language"></select></div>
+<h1 data-k="name"></h1><p class="tag" data-k="tag"></p>
+<div class="cta"><a class="btn buy" id="nbw-buy"><span data-k="buy"></span></a><button class="btn ent" id="nbw-ent" type="button"><span data-k="enter"></span><small data-k="enterNote"></small></button></div>
+<p class="note" data-k="buyNote"></p>
+<div class="grid"><div class="card"><img src="welcome-1.webp" alt="" loading="lazy"><div><b data-f="00"></b><span data-f="01"></span></div></div><div class="card"><img src="welcome-2.webp" alt="" loading="lazy"><div><b data-f="10"></b><span data-f="11"></span></div></div><div class="card"><img src="welcome-3.webp" alt="" loading="lazy"><div><b data-f="20"></b><span data-f="21"></span></div></div><div class="card"><img src="welcome-4.webp" alt="" loading="lazy"><div><b data-f="30"></b><span data-f="31"></span></div></div></div>
+<div class="box priv"><p data-k="priv"></p></div>
+<div class="box"><h2 data-k="inst"></h2><p data-k="ios"></p><p data-k="and"></p><p data-k="pc"></p></div>
+</div></div></template><script>(function(){
+var W={"fa": {"dir": "rtl", "name": "دفترچه شخصی بابک", "tag": "یادداشت، نقشه‌کشی ساختمان، نقشهٔ ذهنی و یادگیری آلمانی؛ همه در یک اپ، روی دستگاه خودتان.", "f": [["یادداشت و دفترچه", "صفحه، عکس، صدا، فایل و پوشه."], ["نقشه‌کشی و برداشت", "پلان، برداشت ساختمان، اندازه و پروژه."], ["نقشهٔ ذهنی و بوم", "ایده‌ها را آزادانه بچینید."], ["کارگاه آلمانی", "بیش از ۳۰۰۰ واژه با تمرین روزانه."]], "priv": "داده‌های شما فقط روی دستگاه خودتان می‌ماند. بدون اینترنت هم کار می‌کند.", "buy": "خرید", "buyNote": "سفارش با ایمیل؛ کد فعال‌سازی برایتان فرستاده می‌شود.", "enter": "ورود به اپ", "enterNote": "کد فعال‌سازی دارم", "inst": "نصب روی دستگاه", "ios": "iPhone و iPad: در Safari دکمهٔ اشتراک‌گذاری، بعد «Add to Home Screen».", "and": "Android: در Chrome منوی ⋮، بعد «نصب برنامه».", "pc": "کامپیوتر: در Chrome یا Edge آیکون نصب در نوار آدرس.", "mail": "سفارش دفترچه شخصی بابک"}, "de": {"dir": "ltr", "name": "Babaks Notizbuch", "tag": "Notizen, Baupläne, Mindmaps und Deutsch lernen – alles in einer App, auf Ihrem eigenen Gerät.", "f": [["Notizen und Hefte", "Seiten, Fotos, Sprache, Dateien und Ordner."], ["Pläne und Aufmaß", "Grundriss, Bauaufnahme, Maße und Projekte."], ["Mindmap und Leinwand", "Ideen frei anordnen."], ["Baustelle Deutsch", "Über 3000 Wörter mit täglicher Übung."]], "priv": "Ihre Daten bleiben nur auf Ihrem Gerät. Funktioniert auch ohne Internet.", "buy": "Kaufen", "buyNote": "Bestellung per E-Mail; Sie erhalten einen Aktivierungscode.", "enter": "Zur App", "enterNote": "Ich habe einen Code", "inst": "Auf dem Gerät installieren", "ios": "iPhone und iPad: in Safari auf Teilen, dann „Zum Home-Bildschirm“.", "and": "Android: in Chrome Menü ⋮, dann „App installieren“.", "pc": "Computer: in Chrome oder Edge das Installations-Symbol in der Adressleiste.", "mail": "Bestellung Babaks Notizbuch"}, "en": {"dir": "ltr", "name": "Babak's Notebook", "tag": "Notes, building plans, mind maps and learning German – all in one app, on your own device.", "f": [["Notes and notebooks", "Pages, photos, voice, files and folders."], ["Plans and site survey", "Floor plans, surveys, measurements and projects."], ["Mind map and canvas", "Arrange ideas freely."], ["German workshop", "Over 3000 words with daily practice."]], "priv": "Your data stays only on your device. Works offline too.", "buy": "Buy", "buyNote": "Order by e-mail; you will receive an activation code.", "enter": "Open the app", "enterNote": "I have a code", "inst": "Install on your device", "ios": "iPhone and iPad: in Safari tap Share, then “Add to Home Screen”.", "and": "Android: in Chrome menu ⋮, then “Install app”.", "pc": "Computer: in Chrome or Edge, the install icon in the address bar.", "mail": "Order Babak's Notebook"}, "ar": {"dir": "rtl", "name": "دفتر بابك", "tag": "ملاحظات، مخططات البناء، خرائط ذهنية وتعلّم الألمانية؛ كل ذلك في تطبيق واحد، على جهازك.", "f": [["ملاحظات ودفاتر", "صفحات، صور، صوت، ملفات ومجلدات."], ["مخططات ومسح الموقع", "مخطط الطابق، المسح، القياسات والمشاريع."], ["خريطة ذهنية ولوحة", "رتّب أفكارك بحرية."], ["ورشة الألمانية", "أكثر من 3000 كلمة مع تمرين يومي."]], "priv": "بياناتك تبقى على جهازك فقط. يعمل أيضاً دون إنترنت.", "buy": "شراء", "buyNote": "الطلب بالبريد الإلكتروني؛ ستصلك رمز التفعيل.", "enter": "دخول التطبيق", "enterNote": "لدي رمز تفعيل", "inst": "التثبيت على الجهاز", "ios": "iPhone وiPad: في Safari اضغط مشاركة، ثم «Add to Home Screen».", "and": "Android: في Chrome القائمة ⋮، ثم «تثبيت التطبيق».", "pc": "الكمبيوتر: في Chrome أو Edge أيقونة التثبيت في شريط العنوان.", "mail": "طلب دفتر بابك"}, "tr": {"dir": "ltr", "name": "Babak'ın Defteri", "tag": "Notlar, yapı planları, zihin haritaları ve Almanca öğrenme – hepsi tek uygulamada, kendi cihazınızda.", "f": [["Notlar ve defterler", "Sayfalar, fotoğraflar, ses, dosyalar ve klasörler."], ["Plan ve keşif", "Kat planı, yapı keşfi, ölçüler ve projeler."], ["Zihin haritası ve tuval", "Fikirleri özgürce düzenleyin."], ["Almanca atölyesi", "Günlük alıştırmayla 3000'den fazla kelime."]], "priv": "Verileriniz yalnızca cihazınızda kalır. İnternetsiz de çalışır.", "buy": "Satın al", "buyNote": "E-posta ile sipariş; size bir etkinleştirme kodu gönderilir.", "enter": "Uygulamaya gir", "enterNote": "Kodum var", "inst": "Cihaza yükleme", "ios": "iPhone ve iPad: Safari'de Paylaş, sonra „Ana Ekrana Ekle“.", "and": "Android: Chrome'da ⋮ menüsü, sonra „Uygulamayı yükle“.", "pc": "Bilgisayar: Chrome veya Edge'de adres çubuğundaki yükleme simgesi.", "mail": "Babak'ın Defteri siparişi"}, "uk": {"dir": "ltr", "name": "Записник Бабака", "tag": "Нотатки, будівельні плани, ментальні карти та вивчення німецької – усе в одному застосунку, на вашому пристрої.", "f": [["Нотатки й зошити", "Сторінки, фото, голос, файли та папки."], ["Плани й обміри", "План поверху, обмір будівлі, розміри та проєкти."], ["Ментальна карта й полотно", "Вільно впорядковуйте ідеї."], ["Німецька майстерня", "Понад 3000 слів із щоденною практикою."]], "priv": "Ваші дані залишаються лише на вашому пристрої. Працює й без інтернету.", "buy": "Купити", "buyNote": "Замовлення електронною поштою; ви отримаєте код активації.", "enter": "Відкрити застосунок", "enterNote": "У мене є код", "inst": "Встановлення на пристрій", "ios": "iPhone та iPad: у Safari «Поділитися», потім «На початковий екран».", "and": "Android: у Chrome меню ⋮, потім «Встановити застосунок».", "pc": "Комп'ютер: у Chrome або Edge значок встановлення в адресному рядку.", "mail": "Замовлення Записника Бабака"}},N={"fa": "فارسی", "de": "Deutsch", "en": "English", "ar": "العربية", "tr": "Türkçe", "uk": "Українська"},M="b.heshmati@outlook.de";
+try{var q=location.search;
+ if(/[?&](app|k|share)=/.test(q)){localStorage.setItem("babo7-app","1");return}
+ if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)return;
+ if(localStorage.getItem("babo7-app")||localStorage.getItem("babo7-licence"))return;
+}catch(e){return}
+document.documentElement.classList.add("nbw-on");
+function pick(){var l="";try{l=localStorage.getItem("babak-lang")||""}catch(e){}if(W[l])return l;var n=(navigator.languages||[navigator.language||""]);for(var i=0;i<n.length;i++){var c=(n[i]||"").slice(0,2).toLowerCase();if(W[c])return c}return "de"}
+function show(){var t=document.getElementById("nbw-t");if(!t||!document.body)return setTimeout(show,30);
+ var el=t.content.firstElementChild.cloneNode(true);document.body.appendChild(el);
+ var sel=el.querySelector("#nbw-l");Object.keys(W).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=N[k];sel.appendChild(o)});
+ function set(l){var d=W[l];el.setAttribute("dir",d.dir);el.setAttribute("lang",l);sel.value=l;
+  el.querySelectorAll("[data-k]").forEach(function(e){e.textContent=d[e.getAttribute("data-k")]});
+  el.querySelectorAll("[data-f]").forEach(function(e){var f=e.getAttribute("data-f");e.textContent=d.f[+f[0]][+f[1]]});
+  el.querySelector("#nbw-buy").href="mailto:"+M+"?subject="+encodeURIComponent(d.mail);}
+ set(pick());sel.onchange=function(){set(sel.value)};
+ el.querySelector("#nbw-ent").onclick=function(){try{localStorage.setItem("babo7-app","1")}catch(e){}el.remove();document.documentElement.classList.remove("nbw-on")};
+}
+show();
+})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دفترچه شخصی بابک</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -21142,7 +21199,7 @@ bdCardHtml = function (c) {
   return h.replace(/(<button type="button" class="bdopt wzo" data-wzm="(\d+)"><b>[^<]*<\/b>)(<small>[^<]*<\/small>)?/g, (m, a, j) => { const o = c.wzopts[+j], cx = o && o.ctx ? String(o.ctx) : ""; return a + (cx ? `<small>${esc(cx)}</small>` : ""); });
 };
 /* ---- r138: release check — the device notices a newer release on the site, whatever its caches hold ---- */
-const NB_RELEASE = "r138";
+const NB_RELEASE = "r139";
 Object.assign(I18N.fa, { nbNew: "نسخهٔ تازه {r} آماده است", nbSiteTest: "سایت آزمایشی" });
 Object.assign(I18N.de, { nbNew: "Neue Version {r} ist bereit", nbSiteTest: "Testseite" });
 Object.assign(I18N.en, { nbNew: "New version {r} is ready", nbSiteTest: "test site" });
